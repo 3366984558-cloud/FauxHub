@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>octocat/awesome-project</title>
+<link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#fff;color:#1f2328;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:#0969da;text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+.octicon{display:inline-block;vertical-align:text-bottom;fill:currentColor;}
+
+/* ===== 白色顶部导航 ===== */
+.header{background:#fff;color:#1f2328;height:58px;display:flex;align-items:center;padding:0 16px;gap:12px;position:sticky;top:0;z-index:100;border-bottom:1px solid #d1d9e0;}
+.header .hamburger{color:#1f2328;background:none;border:none;padding:6px;border-radius:6px;display:flex;}
+.header .hamburger:hover{background:#eff2f5;}
+.header .logo{color:#1f2328;padding:0 4px;display:flex;}
+.header .repo-path{display:flex;align-items:center;gap:4px;font-size:14px;}
+.header .repo-path a{color:#0969da;}
+.header .repo-path a:hover{text-decoration:underline;}
+.header .repo-path .owner{font-weight:400;}
+.header .repo-path .slash{color:#656d76;padding:0 2px;font-weight:400;}
+.header .repo-path .repo{font-weight:600;}
+.header .search{flex:1;max-width:544px;margin:0 auto;}
+.header .search-wrap{background:#f6f8fa;border:1px solid #d1d9e0;border-radius:6px;padding:5px 12px;display:flex;align-items:center;gap:8px;color:#656d76;font-size:14px;cursor:text;}
+.header .search-wrap:hover{background:#eff2f5;}
+.header .search-wrap kbd{border:1px solid #d1d9e0;border-radius:4px;padding:1px 5px;font-size:11px;color:#656d76;background:#fff;font-family:inherit;line-height:1.2;}
+.header .right-nav{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.header .ic-btn{color:#1f2328;background:none;border:none;padding:6px;border-radius:6px;display:inline-flex;align-items:center;gap:2px;}
+.header .ic-btn:hover{background:#eff2f5;}
+.header .ic-btn .caret{border-top:4px solid #656d76;border-left:4px solid transparent;border-right:4px solid transparent;display:inline-block;margin-left:1px;}
+.header .notif-dot{position:relative;}
+.header .notif-dot::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;background:#da3633;border-radius:50%;border:2px solid #fff;}
+.header .avatar{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#f78166,#ea4aaa);cursor:pointer;border:0;margin-left:4px;}
+
+/* ===== Tab 导航 ===== */
+.tabnav{background:#fff;border-bottom:1px solid #d1d9e0;padding:0 32px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.tabnav::-webkit-scrollbar{display:none;}
+.tabnav a{display:inline-flex;align-items:center;gap:8px;padding:13px 8px;margin:0 8px 0 0;color:#1f2328;font-size:14px;font-weight:400;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap;}
+.tabnav a:hover{background:#f6f8fa;text-decoration:none;}
+.tabnav a.active{font-weight:600;border-bottom-color:#fd8c73;}
+.tabnav a .ic{color:#656d76;}
+.tabnav a.active .ic{color:#1f2328;}
+.tabnav .counter{background:#eff1f3;color:#1f2328;padding:0 6px;border-radius:20px;font-size:12px;font-weight:500;line-height:18px;min-width:18px;text-align:center;}
+
+/* ===== 仓库标题行 ===== */
+.repo-title-bar{padding:16px 32px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.repo-title-bar .book-icon{color:#656d76;display:flex;}
+.repo-title-bar .repo-name{font-size:20px;font-weight:600;color:#1f2328;}
+.repo-title-bar .repo-name:hover{color:#0969da;cursor:pointer;}
+.repo-title-bar .vis-label{font-size:12px;font-weight:500;padding:0 7px;border:1px solid #d1d9e0;border-radius:20px;color:#656d76;line-height:22px;}
+.repo-title-bar .actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+
+/* 按钮通用 */
+.btn{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;font-size:12px;font-weight:500;color:#1f2328;background:#f6f8fa;border:1px solid rgba(31,35,40,.15);border-radius:6px;line-height:20px;user-select:none;transition:background .2s;}
+.btn:hover{background:#eff2f5;text-decoration:none;}
+.btn:active{background:#e5e7eb;}
+.btn .ic{color:#656d76;}
+.btn.btn-sm{padding:3px 12px;font-size:12px;}
+.btn.btn-primary{background:#1f883d;color:#fff;border-color:rgba(31,35,40,.15);}
+.btn.btn-primary:hover{background:#1a7f37;}
+.btn.btn-primary .ic{color:#fff;}
+.btn .caret{border-top:4px solid currentColor;border-left:4px solid transparent;border-right:4px solid transparent;margin-left:2px;}
+
+/* Watch/Fork/Star 组合按钮 */
+.btn-with-count{display:inline-flex;align-items:stretch;border:1px solid rgba(31,35,40,.15);border-radius:6px;overflow:hidden;background:#f6f8fa;}
+.btn-with-count:hover{background:#eff2f5;}
+.btn-with-count .main{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;font-size:12px;font-weight:500;color:#1f2328;line-height:20px;cursor:pointer;}
+.btn-with-count .main .ic{color:#656d76;}
+.btn-with-count .caret{border-top:4px solid currentColor;border-left:4px solid transparent;border-right:4px solid transparent;margin-left:4px;color:#656d76;}
+.btn-with-count .count{display:inline-flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#1f2328;background:#fff;border-left:1px solid rgba(31,35,40,.15);line-height:20px;min-width:24px;justify-content:center;}
+.btn-with-count.star .main .ic{color:#e3b341;}
+
+/* Pin 按钮 — 纯图标样式 */
+.pin-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;font-size:12px;font-weight:500;color:#1f2328;background:#f6f8fa;border:1px solid rgba(31,35,40,.15);border-radius:6px;line-height:20px;}
+.pin-btn:hover{background:#eff2f5;}
+
+/* ===== 主体布局 ===== */
+.main-wrap{max-width:1280px;margin:0 auto;padding:0 32px 32px;display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:32px;}
+
+/* ===== 分支工具栏 ===== */
+.branch-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.branch-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#f6f8fa;border:1px solid #d1d9e0;border-radius:6px;font-size:14px;font-weight:500;color:#1f2328;}
+.branch-btn:hover{background:#eff2f5;}
+.branch-btn .ic{color:#656d76;}
+.branch-stat{color:#656d76;font-size:14px;}
+.branch-stat strong{color:#1f2328;font-weight:600;}
+.branch-bar .right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.gotofile{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:#f6f8fa;border:1px solid #d1d9e0;border-radius:6px;font-size:14px;color:#1f2328;cursor:text;}
+.gotofile:hover{background:#eff2f5;}
+.gotofile kbd{border:1px solid #d1d9e0;border-radius:4px;padding:1px 5px;font-size:11px;color:#656d76;background:#fff;font-family:inherit;line-height:1.2;margin-left:4px;}
+
+/* ===== 最新 commit 条 ===== */
+.commit-tease{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#f6f8fa;border:1px solid #d1d9e0;border-radius:6px 6px 0 0;font-size:14px;border-bottom:0;}
+.commit-tease .avatar{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#0969da,#8250df);flex-shrink:0;}
+.commit-tease .author{font-weight:600;color:#1f2328;}
+.commit-tease .msg{color:#1f2328;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.commit-tease .msg:hover{color:#0969da;cursor:pointer;}
+.commit-tease .meta{display:flex;align-items:center;gap:12px;color:#656d76;font-size:12px;flex-shrink:0;}
+.commit-tease .sha{color:#656d76;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:12px;}
+.commit-tease .sha:hover{color:#0969da;cursor:pointer;}
+.commit-tease .check{color:#1a7f37;display:flex;}
+.commit-tease .commits-link{display:inline-flex;align-items:center;gap:6px;color:#656d76;}
+.commit-tease .commits-link:hover{color:#0969da;cursor:pointer;}
+.commit-tease .commits-link strong{color:#1f2328;font-weight:600;}
+
+/* ===== 文件列表 ===== */
+.file-list{border:1px solid #d1d9e0;border-radius:0 0 6px 6px;overflow:hidden;}
+.file-row{display:grid;grid-template-columns:20px minmax(150px,1fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:7px 16px;border-top:1px solid #eaeef2;font-size:14px;}
+.file-row:first-child{border-top:0;}
+.file-row:hover{background:#f6f8fa;}
+.file-row .ic-wrap{display:flex;}
+.file-row .ic-folder{color:#54aeff;}
+.file-row .ic-file{color:#656d76;}
+.file-row .name a{color:#1f2328;text-decoration:none;}
+.file-row .name a:hover{color:#0969da;text-decoration:underline;}
+.file-row .cmsg{color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.file-row .cmsg a{color:#656d76;text-decoration:none;}
+.file-row .cmsg a:hover{color:#0969da;text-decoration:underline;}
+.file-row .date{color:#656d76;white-space:nowrap;text-align:right;font-size:12px;}
+
+/* ===== README ===== */
+.readme-box{margin-top:16px;border:1px solid #d1d9e0;border-radius:6px;}
+.readme-header{display:flex;align-items:center;gap:8px;padding:16px;border-bottom:1px solid #d1d9e0;font-size:14px;font-weight:600;}
+.readme-header .ic{color:#656d76;}
+.readme-body{padding:32px 48px;font-size:16px;line-height:1.6;color:#1f2328;}
+.readme-body h1{font-size:2em;font-weight:600;padding-bottom:.3em;border-bottom:1px solid #d1d9e0;margin-bottom:16px;}
+.readme-body h2{font-size:1.5em;font-weight:600;padding-bottom:.3em;border-bottom:1px solid #eaeef2;margin:24px 0 16px;}
+.readme-body p{margin-bottom:16px;}
+.readme-body ul{padding-left:2em;margin-bottom:16px;}
+.readme-body li{margin-bottom:4px;}
+.readme-body code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%;font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;}
+
+/* ===== 右侧边栏 ===== */
+.sidebar{padding-top:16px;}
+.sidebar .sec{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #d1d9e0;}
+.sidebar .sec:last-child{border-bottom:0;}
+.sidebar .sec-title{font-size:16px;font-weight:600;color:#1f2328;margin-bottom:8px;display:flex;align-items:center;gap:4px;}
+.sidebar .sec-title .gear{margin-left:auto;color:#656d76;padding:4px;border-radius:6px;cursor:pointer;display:flex;}
+.sidebar .sec-title .gear:hover{background:#f6f8fa;}
+.sidebar .about-desc{color:#1f2328;margin-bottom:8px;line-height:1.5;font-size:14px;}
+.sidebar .about-link{display:flex;align-items:center;gap:6px;color:#0969da;font-size:14px;margin-bottom:8px;font-weight:600;}
+.sidebar .about-link .ic{color:#656d76;}
+.sidebar .topics{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.sidebar .topic{display:inline-block;background:#ddf4ff;color:#0969da;padding:0 10px;border-radius:20px;font-size:12px;line-height:22px;font-weight:500;}
+.sidebar .topic:hover{background:#b6e3ff;cursor:pointer;text-decoration:none;}
+.sidebar .meta-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px;color:#656d76;}
+.sidebar .meta-item .ic{color:#656d76;}
+.sidebar .meta-item a{color:#656d76;}
+.sidebar .meta-item a:hover{color:#0969da;}
+.sidebar .stats{display:flex;flex-wrap:wrap;gap:16px;}
+.sidebar .stat{display:inline-flex;align-items:center;gap:4px;color:#656d76;font-size:14px;text-decoration:none;}
+.sidebar .stat:hover{color:#0969da;}
+.sidebar .stat strong{color:#1f2328;font-weight:600;}
+.sidebar .release-row{display:flex;align-items:center;gap:8px;}
+.sidebar .release-latest{background:#dafbe1;color:#1a7f37;padding:0 7px;border-radius:20px;font-size:12px;font-weight:500;line-height:18px;}
+.sidebar .empty{color:#656d76;font-size:14px;line-height:1.5;}
+.sidebar .empty .highlight{color:#0969da;}
+.sidebar .empty .highlight:hover{cursor:pointer;text-decoration:underline;}
+.sidebar .contribs{display:flex;flex-wrap:wrap;}
+.sidebar .c-avatar{width:32px;height:32px;border-radius:50%;margin-right:-4px;border:2px solid #fff;cursor:pointer;}
+.sidebar .lang-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-bottom:8px;}
+.sidebar .lang-bar span{display:block;height:100%;}
+.sidebar .lang-list{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;}
+.sidebar .lang-item{display:inline-flex;align-items:center;gap:5px;color:#1f2328;cursor:pointer;}
+.sidebar .lang-item:hover{color:#0969da;}
+.sidebar .lang-item .pct{color:#656d76;}
+.sidebar .lang-dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+.sidebar .n-pill{background:#eff1f3;color:#1f2328;padding:0 6px;border-radius:20px;font-size:12px;font-weight:500;line-height:18px;}
+
+/* ===== 编辑面板 ===== */
+.edit-toggle{display:none;position:fixed;top:70px;right:16px;z-index:9998;background:#1f883d;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.edit-toggle.show{display:block;}
+.edit-toggle:hover{background:#1a7f37;}
+.edit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;}
+.edit-overlay.open{display:block;}
+.edit-panel{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100vh;background:#fff;border-left:1px solid #d1d9e0;box-shadow:-4px 0 16px rgba(0,0,0,.15);z-index:9999;transition:right .3s ease;overflow-y:auto;padding:24px;}
+.edit-panel.open{right:0;}
+.edit-panel h3{font-size:16px;margin-bottom:16px;color:#1f2328;display:flex;align-items:center;gap:8px;}
+.edit-panel .tip{font-size:12px;color:#656d76;margin-bottom:16px;}
+.edit-panel .fg{margin-bottom:14px;}
+.edit-panel .fg label{display:block;font-size:11px;font-weight:600;color:#656d76;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.edit-panel .fg input,.edit-panel .fg textarea,.edit-panel .fg select{width:100%;padding:5px 10px;border:1px solid #d1d9e0;border-radius:6px;font-size:13px;color:#1f2328;background:#fff;outline:none;font-family:inherit;}
+.edit-panel .fg input:focus,.edit-panel .fg textarea:focus{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.2);}
+.edit-panel .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.edit-panel hr{border:none;border-top:1px solid #d1d9e0;margin:16px 0;}
+</style>
+</head>
+<body>
+
+<!-- 编辑按钮 + 面板 -->
+<button class="edit-toggle" id="editBtn" onclick="tog()">✏ Edit</button>
+<div class="edit-overlay" id="editOv" onclick="tog()"></div>
+<div class="edit-panel" id="editPn">
+  <h3>Customize Repository</h3>
+  <div class="tip">按 <kbd>E</kbd> 键显示/隐藏编辑按钮（录屏时隐藏）</div>
+  <div class="fg"><label>Owner</label><input id="eOwner" value="octocat" oninput="up()"></div>
+  <div class="fg"><label>Repository Name</label><input id="eRepo" value="awesome-project" oninput="up()"></div>
+  <div class="fg"><label>Visibility</label><select id="eVis" onchange="up()"><option>Public</option><option>Private</option></select></div>
+  <div class="fg"><label>Description</label><textarea id="eDesc" rows="2" oninput="up()">A short description of the repository.</textarea></div>
+  <div class="fg"><label>Website</label><input id="eWeb" value="example.com" oninput="up()"></div>
+  <hr>
+  <div class="fr">
+    <div class="fg"><label>⭐ Stars</label><input id="eStars" type="number" value="500" oninput="up()"></div>
+    <div class="fg"><label>🍴 Forks</label><input id="eForks" type="number" value="63" oninput="up()"></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>👁 Watchers</label><input id="eWatch" type="number" value="12" oninput="up()"></div>
+    <div class="fg"><label>Issues</label><input id="eIssues" type="number" value="8" oninput="up()"></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>Pull Requests</label><input id="ePRs" type="number" value="3" oninput="up()"></div>
+    <div class="fg"><label>Commits</label><input id="eCommits" type="number" value="847" oninput="up()"></div>
+  </div>
+  <hr>
+  <div class="fg"><label>Topics (逗号分隔)</label><input id="eTopics" value="javascript,open-source,web,demo" oninput="up()"></div>
+  <div class="fg"><label>Commit Message</label><input id="eCommitMsg" value="feat: initial commit" oninput="up()"></div>
+  <div class="fg"><label>Languages (name:pct:color 每行一个)</label><textarea id="eLangs" rows="3" oninput="up()">JavaScript:68.4:#f1e05a
+HTML:18.2:#e34c26
+CSS:13.4:#563d7c</textarea></div>
+  <hr>
+  <div class="fg"><label>Files (type|name|msg|date 每行一个)</label><textarea id="eFiles" rows="8" oninput="up()">dir|.github|ci: add GitHub Actions workflow|2 days ago
+dir|src|feat: initial source files|3 days ago
+dir|docs|docs: add documentation|5 days ago
+dir|tests|test: add unit tests|1 week ago
+file|README.md|docs: update readme|2 days ago
+file|package.json|chore: bump version|yesterday
+file|LICENSE|chore: add MIT license|1 week ago
+file|.gitignore|chore: initial commit|1 week ago</textarea></div>
+</div>
+
+<!-- ===== 顶部黑色导航 ===== -->
+<header class="header">
+  <button class="hamburger"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
+  <a class="logo" href="#"><svg width="32" height="32" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+  <nav class="repo-path">
+    <a class="owner" id="navOwner">octocat</a>
+    <span class="slash">/</span>
+    <a class="repo" id="navRepo">awesome-project</a>
+  </nav>
+  <div class="search">
+    <div class="search-wrap">
+      <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" style="fill:#8b949e"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+      <span style="flex:1">Type <kbd>/</kbd> to search</span>
+    </div>
+  </div>
+  <div class="right-nav">
+    <button class="ic-btn"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4.001 4.001 0 0 0-6.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 5.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a.75.75 0 1 0 0 1.5 1.5 1.5 0 0 1 .666 2.844.75.75 0 0 0-.416.672v.352a.75.75 0 0 0 .574.73c1.2.289 2.162 1.2 2.522 2.372a.75.75 0 1 0 1.434-.44 5.01 5.01 0 0 0-2.56-3.012A3 3 0 0 0 11 4Z"/></svg><span class="caret"></span></button>
+    <button class="ic-btn"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"/></svg><span class="caret"></span></button>
+    <button class="ic-btn"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg></button>
+    <button class="ic-btn"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Z"/></svg></button>
+    <button class="ic-btn notif-dot"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16ZM3 5a5 5 0 0 1 10 0v2.947c0 .05.015.098.042.139l1.703 2.555A1.519 1.519 0 0 1 13.482 13H2.518a1.516 1.516 0 0 1-1.263-2.36l1.703-2.554A.255.255 0 0 0 3 7.947Z"/></svg></button>
+    <button class="avatar"></button>
+  </div>
+</header>
+
+<!-- ===== Tab 导航 ===== -->
+<nav class="tabnav">
+  <a href="#" class="active"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>Code</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path fill="currentColor" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>Issues <span class="counter" id="nIssues">8</span></a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354Z"/></svg>Pull requests <span class="counter" id="nPRs">3</span></a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0ZM8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.22 5.72a.75.75 0 0 1 1.06 0l1.5 1.5a.75.75 0 0 1 0 1.06l-1.5 1.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l.97-.97-.97-.97a.75.75 0 0 1 0-1.06Z"/></svg>Actions</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25V1.75C0 .784.784 0 1.75 0ZM1.5 1.75v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25ZM11.75 3a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-1.5 0v-7.5a.75.75 0 0 1 .75-.75Zm-8.25.75a.75.75 0 0 1 1.5 0v5.5a.75.75 0 0 1-1.5 0ZM8 3a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 3Z"/></svg>Projects</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>Wiki</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>Security and quality</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"/></svg>Insights</a>
+  <a href="#"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071-.214.143-.437.272-.668.386-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C5.909.645 6.455.095 7.198.03 7.434.01 7.668 0 7.898 0Zm.026 4.12v-.001C6.45 4.118 5.25 5.312 5.25 6.783a2.783 2.783 0 1 0 5.566-.02c0-1.47-1.2-2.665-2.674-2.664L7.898 4.12Zm.098 1.5a1.283 1.283 0 1 1 0 2.565 1.283 1.283 0 0 1 0-2.565Z"/></svg>Settings</a>
+</nav>
+
+<!-- ===== 仓库标题行 ===== -->
+<div class="repo-title-bar">
+  <span class="book-icon"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg></span>
+  <a class="repo-name" id="dRepo">awesome-project</a>
+  <span class="vis-label" id="dVis">Public</span>
+
+  <div class="actions">
+    <!-- Pin -->
+    <button class="pin-btn"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16" style="color:#656d76"><path fill="currentColor" d="m11.294.984 3.722 3.722a1.75 1.75 0 0 1-.504 2.826l-1.327.613a3.089 3.089 0 0 0-1.707 2.084l-.584 2.454c-.317 1.332-1.972 1.8-2.94.832L5.75 11.311 1.78 15.28a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l3.947-3.95-2.204-2.204c-.968-.968-.5-2.623.832-2.94l2.454-.584a3.09 3.09 0 0 0 2.084-1.707l.613-1.327a1.75 1.75 0 0 1 2.848-.524Z"/></svg>Pin</button>
+
+    <!-- Watch -->
+    <div class="btn-with-count">
+      <a class="main">
+        <svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14s-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2Z"/></svg>
+        Watch<span class="caret"></span>
+      </a>
+      <a class="count" id="dWatch">12</a>
+    </div>
+
+    <!-- Fork -->
+    <div class="btn-with-count">
+      <a class="main">
+        <svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0Z"/></svg>
+        Fork<span class="caret"></span>
+      </a>
+      <a class="count" id="dFork">63</a>
+    </div>
+
+    <!-- Star -->
+    <div class="btn-with-count star">
+      <a class="main">
+        <svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+        Star<span class="caret"></span>
+      </a>
+      <a class="count" id="dStar">500</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 主体 ===== -->
+<div class="main-wrap">
+  <div>
+    <!-- 分支工具栏 -->
+    <div class="branch-bar">
+      <button class="branch-btn"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M9.5 3.25a2.25 2.25 0 1 1-3 2.122V6A2.5 2.5 0 0 0 9 8.5h1.25a2.25 2.25 0 1 1 0 1.5H9A4 4 0 0 1 5 6v-.628a2.25 2.25 0 1 1 1.5 0V6a2.5 2.5 0 0 0 2.5 2.5h1.25V5.372A2.25 2.25 0 0 1 9.5 3.25Z"/></svg>main<span class="caret" style="color:#656d76;margin-left:6px"></span></button>
+      <span class="branch-stat"><strong>12</strong> Branches</span>
+      <span class="branch-stat"><strong>8</strong> Tags</span>
+      <div class="right">
+        <div class="gotofile"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16" style="fill:#656d76"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>Go to file<kbd>T</kbd></div>
+        <button class="btn">Add file<span class="caret"></span></button>
+        <button class="btn btn-primary"><svg class="octicon ic" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></svg>Code<span class="caret"></span></button>
+      </div>
+    </div>
+
+    <!-- Commit tease -->
+    <div class="commit-tease">
+      <div class="avatar"></div>
+      <a class="author" id="dAuthor">octocat</a>
+      <span class="msg" id="dCommitMsg">feat: initial commit</span>
+      <div class="meta">
+        <span class="check"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg></span>
+        <a class="sha">a3f7d2e</a>
+        <span>2 days ago</span>
+        <a class="commits-link"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Z"/></svg><strong id="dCommits">847</strong> Commits</a>
+      </div>
+    </div>
+
+    <!-- 文件列表 -->
+    <div class="file-list" id="fileList"></div>
+
+    <!-- README -->
+    <div class="readme-box">
+      <div class="readme-header">
+        <span class="ic"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"/></svg></span>
+        README.md
+      </div>
+      <div class="readme-body">
+        <h1 id="readmeTitle">awesome-project</h1>
+        <p id="readmeDesc">A short description of the repository.</p>
+        <h2>Installation</h2>
+        <p>Clone this repository and install the dependencies:</p>
+        <p><code>git clone https://github.com/octocat/awesome-project.git</code></p>
+        <h2>Usage</h2>
+        <p>See the documentation for detailed usage examples.</p>
+        <h2>License</h2>
+        <p>MIT &copy; octocat</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="sidebar">
+    <!-- About -->
+    <div class="sec">
+      <div class="sec-title">About<span class="gear"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C5.909.645 6.455.095 7.198.03 7.434.01 7.668 0 7.898 0Zm2 8a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z"/></svg></span></div>
+      <p class="about-desc" id="dDesc">A short description of the repository.</p>
+      <a class="about-link" href="#"><span class="ic"><svg class="octicon" width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25Zm-.025 5.475-2.5 2.5a2 2 0 0 1-2.83-2.83l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a3.5 3.5 0 1 0 4.95 4.95l2.5-2.5a3.5 3.5 0 0 0 0-4.95.75.75 0 0 0-1.06 1.06 2 2 0 0 1 0 2.83Z"/></svg></span><span id="dWeb">example.com</span></a>
+      <div class="topics" id="dTopics"></div>
+      <div class="meta-item"><span class="ic"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Z"/></svg></span><a>Readme</a></div>
+      <div class="meta-item"><span class="ic"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01a1.18 1.18 0 0 1-.044.042 2.077 2.077 0 0 1-.37.281c-.291.187-.749.396-1.39.396-.642 0-1.1-.21-1.39-.396a2.07 2.07 0 0 1-.37-.281 1.128 1.128 0 0 1-.045-.043l-.01-.01-.006-.005-.004-.004-.002-.002-.001-.001.529-.531-.53.531a.75.75 0 0 1-.154-.838L13.823 5H12.5l.023-.015-1.29-.736a.249.249 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V4.216H6.034a.25.25 0 0 0-.124.033l-1.29.736L4.643 5H3.177l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01a1.127 1.127 0 0 1-.045.043 2.073 2.073 0 0 1-.37.281c-.291.187-.749.396-1.39.396-.642 0-1.1-.21-1.39-.396a2.073 2.073 0 0 1-.37-.281 1.149 1.149 0 0 1-.044-.043l-.01-.01-.006-.005-.004-.004-.002-.002-.001-.001.529-.531-.53.531A.75.75 0 0 1 0 9.25v.018a.188.188 0 0 0-.005-.006l-.004-.004-.001-.001-.528-.531.528.531.002-.002.002-.002.006-.005.01-.01a1.077 1.077 0 0 1 .044-.042 2.075 2.075 0 0 1 .37-.281c.291-.187.749-.396 1.39-.396.642 0 1.1.21 1.39.396a2.077 2.077 0 0 1 .37.281 1.15 1.15 0 0 1 .045.042l.01.01.006.005.004.004.002.002.001.001-.53.531.53-.531a.749.749 0 0 1 .154.838L2.177 5H3.5l-.023.015 1.29-.736a.25.25 0 0 0 .124-.033H7.25V.75a.75.75 0 0 1 1.5 0Z"/></svg></span><a>MIT license</a></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="sec">
+      <div class="stats">
+        <a class="stat" href="#"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg><strong id="sStar">500</strong> stars</a>
+        <a class="stat" href="#"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14s-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2Z"/></svg><strong id="sWatch">12</strong> watching</a>
+        <a class="stat" href="#"><svg class="octicon" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0Z"/></svg><strong id="sFork">63</strong> forks</a>
+      </div>
+    </div>
+
+    <!-- Releases -->
+    <div class="sec">
+      <div class="sec-title">Releases <span class="n-pill">5</span></div>
+      <div class="release-row">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" style="color:#1a7f37"><path fill="currentColor" d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <a href="#" style="color:#0969da;font-weight:600;">v2.0.0</a>
+        <span class="release-latest">Latest</span>
+      </div>
+      <p class="empty" style="margin-top:8px;">2 days ago</p>
+      <p class="empty" style="margin-top:4px;"><a class="highlight" href="#">+ 4 releases</a></p>
+    </div>
+
+    <!-- Packages -->
+    <div class="sec">
+      <div class="sec-title">Packages</div>
+      <p class="empty">No packages published<br><a class="highlight" href="#">Publish your first package</a></p>
+    </div>
+
+    <!-- Deployments -->
+    <div class="sec">
+      <div class="sec-title">Deployments <span class="n-pill">3</span></div>
+      <div class="meta-item" style="color:#1f2328;">
+        <span class="ic" style="color:#1a7f37"><svg class="octicon" width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg></span>
+        <a style="color:#1f2328;font-weight:500;">github-pages</a>
+        <span style="color:#656d76;font-size:12px;margin-left:auto;">2 days ago</span>
+      </div>
+      <p class="empty" style="margin-top:4px;"><a class="highlight" href="#">+ 2 deployments</a></p>
+    </div>
+
+    <!-- Contributors -->
+    <div class="sec">
+      <div class="sec-title">Contributors <strong style="font-weight:600;">5</strong></div>
+      <div class="contribs" id="dContribs"></div>
+    </div>
+
+    <!-- Languages -->
+    <div class="sec">
+      <div class="sec-title">Languages</div>
+      <div class="lang-bar" id="dLangBar"></div>
+      <div class="lang-list" id="dLangList"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+var folderSvg='<svg class="octicon" width="16" height="16" viewBox="0 0 16 16" style="color:#54aeff"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg>';
+var fileSvg='<svg class="octicon" width="16" height="16" viewBox="0 0 16 16" style="color:#656d76"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688Z"/></svg>';
+var contribColors=['linear-gradient(135deg,#0969da,#8250df)','linear-gradient(135deg,#f78166,#d29922)','linear-gradient(135deg,#3fb950,#0969da)','linear-gradient(135deg,#a371f7,#f778ba)','linear-gradient(135deg,#d29922,#da3633)'];
+
+function fmtK(n){n=parseInt(n)||0;return n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':n+'';}
+
+function up(){
+  var o=document.getElementById('eOwner').value||'user';
+  var r=document.getElementById('eRepo').value||'repo';
+  var v=document.getElementById('eVis').value;
+  var d=document.getElementById('eDesc').value;
+  var w=document.getElementById('eWeb').value;
+  var stars=document.getElementById('eStars').value;
+  var forks=document.getElementById('eForks').value;
+  var watch=document.getElementById('eWatch').value;
+  var issues=document.getElementById('eIssues').value;
+  var prs=document.getElementById('ePRs').value;
+  var commits=document.getElementById('eCommits').value;
+  var cmsg=document.getElementById('eCommitMsg').value;
+
+  document.getElementById('navOwner').textContent=o;
+  document.getElementById('navRepo').textContent=r;
+  document.getElementById('dRepo').textContent=r;
+  document.getElementById('dVis').textContent=v;
+  document.getElementById('dAuthor').textContent=o;
+  document.getElementById('dCommitMsg').textContent=cmsg;
+  document.getElementById('readmeTitle').textContent=r;
+  document.getElementById('readmeDesc').textContent=d;
+  document.getElementById('dDesc').textContent=d;
+  document.getElementById('dWeb').textContent=w.replace(/^https?:\/\//,'');
+  document.title=o+'/'+r;
+
+  document.getElementById('dWatch').textContent=fmtK(watch);
+  document.getElementById('dFork').textContent=fmtK(forks);
+  document.getElementById('dStar').textContent=fmtK(stars);
+  document.getElementById('sStar').textContent=fmtK(stars);
+  document.getElementById('sWatch').textContent=fmtK(watch);
+  document.getElementById('sFork').textContent=fmtK(forks);
+  document.getElementById('nIssues').textContent=fmtK(issues);
+  document.getElementById('nPRs').textContent=fmtK(prs);
+  document.getElementById('dCommits').textContent=commits;
+
+  var topics=(document.getElementById('eTopics').value||'').split(',').map(function(t){return t.trim();}).filter(Boolean);
+  document.getElementById('dTopics').innerHTML=topics.map(function(t){return '<a class="topic" href="#">'+t+'</a>';}).join('');
+
+  var langLines=(document.getElementById('eLangs').value||'').trim().split('\n');
+  var langs=langLines.map(function(l){var p=l.split(':');return{name:p[0]||'',pct:parseFloat(p[1])||0,color:p[2]||'#ccc'};}).filter(function(l){return l.name;});
+  document.getElementById('dLangBar').innerHTML=langs.map(function(l){return '<span style="width:'+l.pct+'%;background:'+l.color+'"></span>';}).join('');
+  document.getElementById('dLangList').innerHTML=langs.map(function(l){return '<a class="lang-item"><span class="lang-dot" style="background:'+l.color+'"></span><span style="font-weight:600">'+l.name+'</span><span class="pct">'+l.pct+'%</span></a>';}).join('');
+
+  var fileLines=(document.getElementById('eFiles').value||'').trim().split('\n');
+  var files=fileLines.map(function(l){var p=l.split('|');return{type:(p[0]||'').trim(),name:(p[1]||'').trim(),msg:(p[2]||'').trim(),date:(p[3]||'').trim()};}).filter(function(f){return f.name;});
+  files.sort(function(a,b){if(a.type==='dir'&&b.type!=='dir')return-1;if(a.type!=='dir'&&b.type==='dir')return 1;return 0;});
+  document.getElementById('fileList').innerHTML=files.map(function(f){return '<div class="file-row"><span class="ic-wrap">'+(f.type==='dir'?folderSvg:fileSvg)+'</span><span class="name"><a href="#">'+f.name+'</a></span><span class="cmsg"><a>'+f.msg+'</a></span><span class="date">'+f.date+'</span></div>';}).join('');
+
+  var cn=5;
+  document.getElementById('dContribs').innerHTML=Array.from({length:cn},function(_,i){return '<div class="c-avatar" style="background:'+contribColors[i%contribColors.length]+'"></div>';}).join('');
+}
+
+function tog(){
+  var btn=document.getElementById('editBtn');
+  document.getElementById('editPn').classList.toggle('open');
+  document.getElementById('editOv').classList.toggle('open');
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
+  if(e.key==='e'||e.key==='E'){
+    var btn=document.getElementById('editBtn');
+    if(btn.classList.contains('show')){
+      btn.classList.remove('show');
+      document.getElementById('editPn').classList.remove('open');
+      document.getElementById('editOv').classList.remove('open');
+    }else{
+      btn.classList.add('show');
+    }
+  }
+});
+
+up();
+</script>
+</body>
+</html>
